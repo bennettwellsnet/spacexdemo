@@ -2,29 +2,29 @@
   "source": "Launch Library 2 (thespacedevs.com)",
   "source_url": "https://ll.thespacedevs.com/2.3.0/",
   "year": 2026,
-  "fetched_at": "2026-12-11T04:23:59Z",
+  "fetched_at": "2026-12-12T04:11:31Z",
   "counts": {
-    "flown": 135,
-    "success": 135,
+    "flown": 136,
+    "success": 136,
     "failure": 0,
     "partial": 0,
-    "falcon9": 128,
+    "falcon9": 129,
     "starship": 4,
     "falcon_heavy": 3,
-    "upcoming": 15
+    "upcoming": 13
   },
   "mass": {
-    "spacex_t": 1711.7,
-    "row_t": 423.0,
-    "world_success_launches": 287,
-    "row_launches": 152,
+    "spacex_t": 1719.7,
+    "row_t": 425.0,
+    "world_success_launches": 289,
+    "row_launches": 153,
     "spacex_api_t": 10.6,
-    "spacex_estimate_t": 1701.1,
+    "spacex_estimate_t": 1709.1,
     "spacex_api_launches": 2,
-    "spacex_estimate_launches": 133,
+    "spacex_estimate_launches": 134,
     "row_api_t": 2.6,
     "row_api_launches": 2,
-    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 133 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
+    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 134 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
   },
   "launches": [
     {
@@ -2195,8 +2195,8 @@
       "vehicle_label": "Falcon 9 Block 5",
       "pad": "SLC-4E",
       "site": "Vandenberg SFB, CA, USA",
-      "status": "upcoming",
-      "status_label": "Go for Launch",
+      "status": "success",
+      "status_label": "Launch Successful",
       "orbit": null,
       "mission_type": "Government/Top Secret",
       "payload_t": 8.0,
@@ -2330,22 +2330,6 @@
       "payload_t": 6.0,
       "payload_source": "estimate",
       "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
-    },
-    {
-      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-      "net": "2026-12-31T00:00:00Z",
-      "name": "NROL-195",
-      "vehicle": "falcon9",
-      "vehicle_label": "Falcon 9 Block 5",
-      "pad": "SLC-4E",
-      "site": "Vandenberg SFB, CA, USA",
-      "status": "upcoming",
-      "status_label": "To Be Determined",
-      "orbit": null,
-      "mission_type": "Government/Top Secret",
-      "payload_t": 8.0,
-      "payload_source": "estimate",
-      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg"
     },
     {
       "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
