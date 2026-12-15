@@ -2,29 +2,29 @@
   "source": "Launch Library 2 (thespacedevs.com)",
   "source_url": "https://ll.thespacedevs.com/2.3.0/",
   "year": 2026,
-  "fetched_at": "2026-12-14T02:28:28Z",
+  "fetched_at": "2026-12-15T08:39:36Z",
   "counts": {
-    "flown": 136,
-    "success": 136,
+    "flown": 137,
+    "success": 137,
     "failure": 0,
     "partial": 0,
-    "falcon9": 129,
+    "falcon9": 130,
     "starship": 4,
     "falcon_heavy": 3,
-    "upcoming": 13
+    "upcoming": 12
   },
   "mass": {
-    "spacex_t": 1719.7,
-    "row_t": 425.0,
-    "world_success_launches": 289,
-    "row_launches": 153,
+    "spacex_t": 1727.7,
+    "row_t": 431.0,
+    "world_success_launches": 292,
+    "row_launches": 155,
     "spacex_api_t": 10.6,
-    "spacex_estimate_t": 1709.1,
+    "spacex_estimate_t": 1717.1,
     "spacex_api_launches": 2,
-    "spacex_estimate_launches": 134,
+    "spacex_estimate_launches": 135,
     "row_api_t": 2.6,
     "row_api_launches": 2,
-    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 134 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
+    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 135 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
   },
   "launches": [
     {
@@ -2211,8 +2211,8 @@
       "vehicle_label": "Falcon 9 Block 5",
       "pad": "SLC-4E",
       "site": "Vandenberg SFB, CA, USA",
-      "status": "upcoming",
-      "status_label": "Launch in Flight",
+      "status": "success",
+      "status_label": "Launch Successful",
       "orbit": null,
       "mission_type": "Government/Top Secret",
       "payload_t": 8.0,
@@ -2268,6 +2268,22 @@
       "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png"
     },
     {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "net": "2026-12-20T21:00:00Z",
+      "name": "Starlink Group 31-3 (Starship Flight 16)",
+      "vehicle": "starship",
+      "vehicle_label": "Starship",
+      "pad": "Pad 2",
+      "site": "SpaceX Starbase, TX, USA",
+      "status": "upcoming",
+      "status_label": "To Be Confirmed",
+      "orbit": null,
+      "mission_type": "Communications",
+      "payload_t": 0.0,
+      "payload_source": "estimate",
+      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg"
+    },
+    {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "net": "2026-12-22T20:16:00Z",
       "name": "Starlink Group 15-19",
@@ -2282,22 +2298,6 @@
       "payload_t": 15.5,
       "payload_source": "estimate",
       "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png"
-    },
-    {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "net": "2026-12-31T00:00:00Z",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "vehicle": "starship",
-      "vehicle_label": "Starship",
-      "pad": "Pad 2",
-      "site": "SpaceX Starbase, TX, USA",
-      "status": "upcoming",
-      "status_label": "To Be Determined",
-      "orbit": null,
-      "mission_type": "Communications",
-      "payload_t": 0.0,
-      "payload_source": "estimate",
-      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg"
     },
     {
       "id": "c5783e2b-d458-4b99-9936-4043c236190b",
