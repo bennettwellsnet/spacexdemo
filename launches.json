@@ -2,29 +2,29 @@
   "source": "Launch Library 2 (thespacedevs.com)",
   "source_url": "https://ll.thespacedevs.com/2.3.0/",
   "year": 2026,
-  "fetched_at": "2026-12-19T15:54:20Z",
+  "fetched_at": "2026-12-20T16:09:13Z",
   "counts": {
-    "flown": 138,
-    "success": 138,
+    "flown": 139,
+    "success": 139,
     "failure": 0,
     "partial": 0,
-    "falcon9": 131,
+    "falcon9": 132,
     "starship": 4,
     "falcon_heavy": 3,
-    "upcoming": 5
+    "upcoming": 4
   },
   "mass": {
-    "spacex_t": 1735.7,
+    "spacex_t": 1741.7,
     "row_t": 439.0,
-    "world_success_launches": 296,
+    "world_success_launches": 297,
     "row_launches": 158,
     "spacex_api_t": 10.6,
-    "spacex_estimate_t": 1725.1,
+    "spacex_estimate_t": 1731.1,
     "spacex_api_launches": 2,
-    "spacex_estimate_launches": 136,
+    "spacex_estimate_launches": 137,
     "row_api_t": 2.6,
     "row_api_launches": 2,
-    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 136 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
+    "note": "SpaceX tons use Launch Library 2 payload mass for 2 flown mission(s) (10.6 t); the other 137 use class estimates (Starlink ~15.5–16.7 t). Rest-of-world mixes API payload mass (2.6 t on 2 flight(s)) with ~2.8 t per remaining orbital success. Not official telemetry."
   },
   "launches": [
     {
@@ -2243,8 +2243,8 @@
       "vehicle_label": "Falcon 9 Block 5",
       "pad": "SLC-40",
       "site": "Cape Canaveral SFS, FL, USA",
-      "status": "upcoming",
-      "status_label": "Launch in Flight",
+      "status": "success",
+      "status_label": "Launch Successful",
       "orbit": null,
       "mission_type": "Communications",
       "payload_t": 6.0,
@@ -2253,7 +2253,7 @@
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "net": "2026-12-20T20:45:00Z",
+      "net": "2026-12-20T20:59:29Z",
       "name": "Starlink Group 15-21",
       "vehicle": "falcon9",
       "vehicle_label": "Falcon 9 Block 5",
