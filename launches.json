@@ -2,7 +2,7 @@
   "source": "Launch Library 2 (thespacedevs.com)",
   "source_url": "https://ll.thespacedevs.com/2.3.0/",
   "year": 2026,
-  "fetched_at": "2026-12-24T17:44:32Z",
+  "fetched_at": "2026-12-25T17:45:46Z",
   "counts": {
     "flown": 140,
     "success": 140,
@@ -11,7 +11,7 @@
     "falcon9": 132,
     "starship": 5,
     "falcon_heavy": 3,
-    "upcoming": 3
+    "upcoming": 2
   },
   "mass": {
     "spacex_t": 1741.7,
@@ -2298,22 +2298,6 @@
       "payload_t": 8.0,
       "payload_source": "estimate",
       "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg"
-    },
-    {
-      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-      "net": "2026-12-30T18:21:00Z",
-      "name": "Starlink Group 15-19",
-      "vehicle": "falcon9",
-      "vehicle_label": "Falcon 9 Block 5",
-      "pad": "SLC-4E",
-      "site": "Vandenberg SFB, CA, USA",
-      "status": "upcoming",
-      "status_label": "Go for Launch",
-      "orbit": null,
-      "mission_type": "Communications",
-      "payload_t": 15.5,
-      "payload_source": "estimate",
-      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png"
     }
   ]
 }
