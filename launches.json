@@ -2,7 +2,7 @@
   "source": "Launch Library 2 (thespacedevs.com)",
   "source_url": "https://ll.thespacedevs.com/2.3.0/",
   "year": 2026,
-  "fetched_at": "2026-12-29T18:50:18Z",
+  "fetched_at": "2026-12-30T18:26:52Z",
   "counts": {
     "flown": 141,
     "success": 141,
@@ -11,7 +11,7 @@
     "falcon9": 133,
     "starship": 5,
     "falcon_heavy": 3,
-    "upcoming": 1
+    "upcoming": 0
   },
   "mass": {
     "spacex_t": 1757.2,
@@ -2282,22 +2282,6 @@
       "payload_t": 15.5,
       "payload_source": "estimate",
       "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20221009234147.png"
-    },
-    {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "net": "2026-12-30T01:28:11Z",
-      "name": "USSF-494",
-      "vehicle": "falcon9",
-      "vehicle_label": "Falcon 9 Block 5",
-      "pad": "SLC-4E",
-      "site": "Vandenberg SFB, CA, USA",
-      "status": "upcoming",
-      "status_label": "Go for Launch",
-      "orbit": null,
-      "mission_type": "Government/Top Secret",
-      "payload_t": 8.0,
-      "payload_source": "estimate",
-      "image": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg"
     }
   ]
 }
