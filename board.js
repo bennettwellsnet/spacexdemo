@@ -175,7 +175,8 @@
 
     const sxT = (data.mass && data.mass.spacex_t) || f.reduce((s, l) => s + (l.payload_t || 0), 0);
     const rowT = data.mass && data.mass.row_t;
-    if (rowT != null) {
+    // Leave the mass panel on its placeholders until there is some mass to compare.
+    if (rowT != null && sxT + rowT > 0) {
       const worldYtd = sxT + rowT;
       const share = worldYtd > 0 ? (sxT / worldYtd) * 100 : 0;
       const sxPct = Math.max(0, Math.min(100, share));
@@ -188,7 +189,7 @@
       setText("mass-share", share.toFixed(1) + "%");
       setText("mass-sx-ytd", "~" + formatTons(sxT));
       setText("mass-row-ytd", "~" + formatTons(rowT));
-      setText("mass-world-ytd", "World YTD ~" + formatTons(worldYtd) + " t");
+      setText("mass-world-ytd", (FINAL ? "World " + YEAR + " ~" : "World YTD ~") + formatTons(worldYtd) + " t");
       setText("mass-ratio-label",
         multiple >= 10 ? "~" + multiple.toFixed(0) + "× rest of world" : "~" + multiple.toFixed(1) + "× rest of world");
       const barSx = document.getElementById("mass-bar-sx");
