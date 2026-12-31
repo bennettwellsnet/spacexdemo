@@ -3,15 +3,27 @@ name: Sync spacexdemo to bennettwells-website
 on:
   push:
     branches: [main]
+  # The daily refresh commits with GITHUB_TOKEN, which never starts a push
+  # workflow, so also sync after each refresh run so the live site updates.
+  workflow_run:
+    workflows: ["Refresh launches"]
+    types: [completed]
   workflow_dispatch:
+
+# One sync at a time, so a push and a refresh never race to push the website.
+concurrency:
+  group: sync-to-website
+  cancel-in-progress: false
 
 jobs:
   sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout spacexdemo
         uses: actions/checkout@v4
         with:
+          ref: main
           path: spacexdemo
 
       - name: Checkout bennettwells-website

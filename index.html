@@ -12,7 +12,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpaceX 2026 • Rocket Counter</title>
+  <title>SpaceX 2027 • Rocket Counter</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
   <style>
@@ -52,7 +52,7 @@
     }
   </style>
 </head>
-<body class="bg-black text-white space-bg min-h-screen overflow-x-hidden">
+<body class="bg-black text-white space-bg min-h-screen overflow-x-hidden" data-year="2027" data-src="launches.json" data-target="141" data-target-label="the 2026 total of 141">
   <!-- Stars background -->
   <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
 
@@ -63,12 +63,13 @@
         <div class="flex items-center gap-x-3">
           <div class="flex items-center gap-x-2">
             <i class="fa-solid fa-rocket text-[#f97316] text-2xl"></i>
-            <span class="font-semibold text-xl tracking-tight">SpaceX 2026</span>
+            <span class="font-semibold text-xl tracking-tight">SpaceX 2027</span>
           </div>
           <div class="hidden sm:block text-xs px-2.5 py-1 rounded bg-white/5 text-white/60 border border-white/10">LIVE BOARD</div>
         </div>
         <div class="flex items-center gap-x-3 text-sm">
           <a href="https://bennettwells.net/projects" class="text-white/60 hover:text-white text-xs px-2">← Projects</a>
+          <a href="2026.html" class="text-white/60 hover:text-white text-xs px-2">2026 archive</a>
           <a href="https://github.com/bennettwellsnet/spacexdemo" target="_blank" class="flex items-center gap-x-1.5 px-3 py-1.5 rounded-xl hover:bg-white/5 text-white/80 hover:text-white transition" rel="noopener noreferrer">
             <i class="fa-brands fa-github"></i>
             <span class="hidden sm:inline">Source on GitHub</span>
@@ -89,7 +90,7 @@
     <h1 class="text-6xl md:text-7xl font-semibold tracking-tighter font-display mb-3">
       Rockets to Space
     </h1>
-    <p class="text-2xl md:text-3xl text-white/70 mb-2">by SpaceX in 2026</p>
+    <p class="text-2xl md:text-3xl text-white/70 mb-2">by SpaceX in 2027</p>
     
     <!-- BIG COUNTER -->
     <div class="mt-8 mb-2">
@@ -104,12 +105,17 @@
       <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-2xl" id="success-count">— successful missions</div>
       <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-2xl" id="success-rate">—</div>
     </div>
+    <a href="2026.html" class="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 hover:border-[#f97316]/50 hover:bg-white/10 transition text-xs text-white/70">
+      <span class="uppercase tracking-wider text-[#f97316]/80">2026 final</span>
+      <span>141 launches · 133 Falcon 9 · 5 Starship · 3 Falcon Heavy · all successful</span>
+      <span class="text-white/45">See the 2026 archive →</span>
+    </a>
   </div>
 
   <!-- Breakdown -->
   <div class="relative z-10 max-w-5xl mx-auto px-6 pb-10">
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <a href="falcon9-2026.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#3b82f6]/60 hover:bg-white/10 transition group">
+      <a href="falcon9-2027.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#3b82f6]/60 hover:bg-white/10 transition group">
         <div class="flex items-center gap-x-3">
           <svg width="32" height="40" viewBox="0 0 32 40" fill="#3b82f6" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
             <path d="M16 2L24 9H8L16 2Z"/>
@@ -135,7 +141,7 @@
         </div>
       </a>
       
-      <a href="starship-2026.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#f97316]/60 hover:bg-white/10 transition group">
+      <a href="starship-2027.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#f97316]/60 hover:bg-white/10 transition group">
         <div class="flex items-center gap-x-3">
           <svg width="26" height="42" viewBox="0 0 26 42" fill="#f97316" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
             <rect x="3" y="22" width="20" height="18" rx="2"/>
@@ -155,7 +161,7 @@
         </div>
       </a>
       
-      <a href="falcon-heavy-2026.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#a1a1aa]/60 hover:bg-white/10 transition group">
+      <a href="falcon-heavy-2027.html" class="stat-card block bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-[#a1a1aa]/60 hover:bg-white/10 transition group">
         <div class="flex items-center gap-x-3">
           <svg width="40" height="36" viewBox="0 0 40 36" fill="#a1a1aa" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
             <rect x="1" y="5" width="10" height="26" rx="1"/>
@@ -169,7 +175,7 @@
               <div class="text-4xl font-semibold tabular-nums group-hover:text-[#a1a1aa] transition" id="fh-count">—</div>
               <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/40 group-hover:text-[#a1a1aa] transition"></i>
             </div>
-            <div class="text-sm text-white/60">Falcon Heavy <span class="text-[10px] text-[#a1a1aa]/70">(2026 launches)</span></div>
+            <div class="text-sm text-white/60">Falcon Heavy <span class="text-[10px] text-[#a1a1aa]/70">(2027 launches)</span></div>
           </div>
         </div>
       </a>
@@ -181,9 +187,9 @@
     <div class="bg-white/5 border border-white/10 rounded-3xl p-8 space-y-6">
       <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
         <div>
-          <div class="font-semibold text-lg">2026 Launch Pace</div>
+          <div class="font-semibold text-lg">2027 Launch Pace</div>
           <div class="text-xs text-white/50 mt-1 max-w-md">
-            Year-end figure is a simple linear extrapolation from YTD launches ÷ days elapsed × 365 — not a SpaceX forecast.
+            Year-end figure is a simple linear extrapolation from YTD launches ÷ days elapsed × 365. It is not a SpaceX forecast.
           </div>
         </div>
         <div class="text-left sm:text-right shrink-0">
@@ -214,15 +220,15 @@
 
       <div>
         <div class="flex justify-between items-baseline mb-2 text-xs text-white/50">
-          <span>Progress vs ambitious target (~160)</span>
-          <span><span id="goal-pct-label">—</span>% of 160</span>
+          <span>Progress vs the 2026 total (141)</span>
+          <span><span id="goal-pct-label">—</span>% of 141</span>
         </div>
         <div class="h-3 bg-white/10 rounded-full overflow-hidden">
           <div id="goal-progress" class="h-3 bg-gradient-to-r from-[#3b82f6] to-[#f97316] rounded-full progress-bar" style="width: 0%"></div>
         </div>
         <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-white/45 mt-2">
           <div id="pace-summary">—</div>
-          <div class="text-white/35">160 is a public cadence goal, not the extrapolated total</div>
+          <div class="text-white/35">141 is what SpaceX flew in 2026, not the extrapolated total</div>
         </div>
       </div>
     </div>
@@ -240,7 +246,7 @@
           <div class="text-[10px] uppercase tracking-wider text-white/40 mb-1">Share of world payload mass (YTD)</div>
           <div class="font-mono text-5xl sm:text-6xl font-semibold tabular-nums text-[#f97316]" id="mass-share">—</div>
           <p class="text-sm text-white/55 mt-2 leading-relaxed">
-            Estimated payload mass delivered to orbit — not launch vehicle dry mass.
+            Estimated payload mass delivered to orbit, not launch vehicle dry mass.
             Starlink-heavy Falcon cadence drives most of the global total.
           </p>
         </div>
@@ -320,7 +326,7 @@
     <div id="launch-brief" class="hidden bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 mt-4"></div>
   </div>
 
-  <!-- Recent 2026 Missions -->
+  <!-- Recent 2027 Missions -->
   <div class="relative z-10 max-w-5xl mx-auto px-6 pb-14">
     <div class="px-1 mb-4"><span class="font-semibold text-xl">Recent missions</span></div>
     <div id="notable-missions" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -331,7 +337,7 @@
     <div class="max-w-5xl mx-auto px-6 py-8 text-xs text-white/50">
       <div class="flex flex-col md:flex-row md:items-center gap-y-2 md:justify-between">
         <div>Launch counts from <a href="https://thespacedevs.com" class="underline hover:text-white/80" target="_blank" rel="noopener noreferrer">Launch Library 2</a> <span id="footer-as-of"></span>. Mass is a demo estimate, not official telemetry. <span id="data-source-stamp"></span> For the SpaceX manifest visit <a href="https://www.spacex.com/launches" class="underline hover:text-white/80" target="_blank" rel="noopener noreferrer">spacex.com/launches</a>.</div>
-        <div>Demo page • <a href="https://github.com/bennettwellsnet/spacexdemo" class="underline hover:text-white/80" target="_blank" rel="noopener noreferrer">bennettwellsnet/spacexdemo</a></div>
+        <div>Demo page • <a href="2026.html" class="underline hover:text-white/80">2026 final</a> • <a href="https://github.com/bennettwellsnet/spacexdemo" class="underline hover:text-white/80" target="_blank" rel="noopener noreferrer">bennettwellsnet/spacexdemo</a></div>
       </div>
     </div>
   </div>

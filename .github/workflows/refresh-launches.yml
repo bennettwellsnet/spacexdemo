@@ -34,7 +34,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No launch data changes."
           else
-            git commit -m "data: refresh SpaceX 2026 launches from Launch Library 2"
+            git commit -m "data: refresh SpaceX launches from Launch Library 2"
             git pull --rebase origin main
             git push
           fi

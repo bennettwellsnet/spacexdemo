@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.pathname.startsWith('/spacexdemo')) {
+      const b = document.createElement('base');
+      b.href = '/spacexdemo/';
+      document.head.insertBefore(b, document.head.firstChild);
+    }
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falcon Heavy 2027 Launches</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    body { font-family: 'Inter', system_ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; font-weight: 600; }
+    .space-bg { background: radial-gradient(circle at 50% 20%, #0a1429 0%, #020617 50%, #000000 100%); }
+    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 1.5s infinite alternate; }
+    @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+  </style>
+</head>
+<body class="bg-black text-white space-bg min-h-screen" data-year="2027" data-src="launches.json">
+  <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
+  <nav class="relative z-50 border-b border-white/10 bg-black/60 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-x-3">
+          <a href="index.html" class="flex items-center gap-x-2">
+            <i class="fa-solid fa-rocket text-[#f97316] text-2xl"></i>
+            <span class="font-semibold text-xl tracking-tight">SpaceX 2027</span>
+          </a>
+          <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-white/60 border border-white/10">FALCON HEAVY</span>
+        </div>
+        <div>
+          <a href="index.html" class="text-sm flex items-center gap-x-1.5 px-4 py-2 rounded-xl hover:bg-white/5 transition">
+            <i class="fa-solid fa-arrow-left"></i><span>Back to Counter</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 pt-10 pb-6">
+    <div class="mb-6 inline-flex flex-wrap items-center gap-x-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-white/70"><span class="uppercase tracking-wider text-[#f97316]/80">2026 final</span><span>3 Falcon Heavy launches, all successful</span><a href="falcon-heavy-2026.html" class="text-white/45 hover:text-white">See the 2026 list →</a></div>
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-sm text-[#a1a1aa] font-medium tracking-[2px]">FALCON HEAVY</div>
+        <h1 class="text-5xl font-semibold tracking-tighter font-display">2027 Launches</h1>
+        <p class="mt-1 text-xl text-white/70" id="fh-heading">Loading live Falcon Heavy list…</p>
+      </div>
+      <div class="text-right hidden sm:block">
+        <div class="text-4xl font-semibold tabular-nums text-[#a1a1aa]" id="fh-big-count">—</div>
+        <div class="text-xs text-white/50">vs 3 in 2026</div>
+      </div>
+    </div>
+    <div id="fh-missions" class="space-y-4 mb-8"></div>
+    <div class="mb-8">
+      <h2 class="font-semibold text-lg mb-3 px-1">Other 2027 Falcon Heavy Missions (Planned)</h2>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-sm text-white/70">
+        Additional Falcon Heavy flights from the live feed:
+        <ul id="fh-planned-list" class="mt-2 list-disc list-inside space-y-1">
+          <li>Loading upcoming Falcon Heavy flights…</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-xs text-white/50 px-1">
+      <a href="index.html" class="underline hover:text-white">← Back to 2027 Counter</a>
+    </div>
+  </div>
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+    Demo page for <a href="https://bennettwells.net/spacexdemo" class="underline">bennettwells.net/spacexdemo</a>
+  </footer>
+  <script src="board.js"></script>
+  <script>
+    function init() {
+      if (window.tailwind) tailwind.config = { theme: { extend: {} } };
+      LaunchBoard.createStars(80);
+      LaunchBoard.load().then(LaunchBoard.renderFalconHeavy).catch(console.error);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>

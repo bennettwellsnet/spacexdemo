@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch 2026 SpaceX launches from Launch Library 2 and write launches.json."""
+"""Fetch this year's SpaceX launches from Launch Library 2 and write launches.json.
+
+launches.json always holds the live year (YEAR below). Closed years are frozen
+as launches-<year>.json and are never refetched. Set LAUNCH_YEAR to override.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +17,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-YEAR = 2026
+YEAR = int(os.environ.get("LAUNCH_YEAR") or 2027)
 API = "https://ll.thespacedevs.com/2.2.0/launch/"
 PAYLOAD_FLIGHTS = "https://ll.thespacedevs.com/2.3.0/payload_flights/"
 XAI_RESPONSES = "https://api.x.ai/v1/responses"
@@ -293,7 +297,7 @@ def generate_brief(flown: list[dict], upcoming: list[dict], counts: dict, now: d
     facts = [
         f"As of {now.strftime('%Y-%m-%dT%H:%MZ')} UTC.",
         (
-            f"SpaceX 2026 YTD: {counts.get('flown', 0)} flown "
+            f"SpaceX {YEAR} YTD: {counts.get('flown', 0)} flown "
             f"({counts.get('falcon9', 0)} Falcon 9, {counts.get('starship', 0)} Starship, "
             f"{counts.get('falcon_heavy', 0)} Falcon Heavy); "
             f"{counts.get('upcoming', 0)} still listed as upcoming."

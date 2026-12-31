@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.pathname.startsWith('/spacexdemo')) {
+      const b = document.createElement('base');
+      b.href = '/spacexdemo/';
+      document.head.insertBefore(b, document.head.firstChild);
+    }
+  </script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starship Program • Flights & Tests 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+    body { font-family: 'Inter', system_ui, sans-serif; }
+    .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; font-weight: 600; }
+    .space-bg { background: radial-gradient(circle at 50% 20%, #0a1429 0%, #020617 50%, #000000 100%); }
+    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 1.5s infinite alternate; }
+    @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+    .mission-row:hover { background-color: rgba(255,255,255,0.03); }
+  </style>
+</head>
+<body class="bg-black text-white space-bg min-h-screen" data-year="2027" data-src="launches.json">
+  <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
+  <nav class="relative z-50 border-b border-white/10 bg-black/60 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-x-3">
+          <a href="index.html" class="flex items-center gap-x-2">
+            <i class="fa-solid fa-rocket text-[#f97316] text-2xl"></i>
+            <span class="font-semibold text-xl tracking-tight">SpaceX 2027</span>
+          </a>
+          <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-white/60 border border-white/10">STARSHIP</span>
+        </div>
+        <div>
+          <a href="index.html" class="text-sm flex items-center gap-x-1.5 px-4 py-2 rounded-xl hover:bg-white/5 transition">
+            <i class="fa-solid fa-arrow-left"></i><span>Back to Counter</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 pt-10 pb-6">
+    <div class="mb-6 inline-flex flex-wrap items-center gap-x-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-white/70"><span class="uppercase tracking-wider text-[#f97316]/80">2026 final</span><span>5 flights (Flight 12 to 16), all successful</span><a href="starship-2026.html" class="text-white/45 hover:text-white">See the 2026 list →</a></div>
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-sm text-[#f97316] font-medium tracking-[2px]">STARSHIP PROGRAM</div>
+        <h1 class="text-5xl font-semibold tracking-tighter font-display">Flights & Tests</h1>
+        <p class="mt-1 text-xl text-white/70" id="ss-as-of">Integrated flight tests since program inception • loading live 2027 flights…</p>
+      </div>
+      <div class="text-right hidden sm:block">
+        <div class="text-4xl font-semibold tabular-nums text-[#f97316]" id="ss-ytd">—</div>
+        <div class="text-xs text-white/50">2027 flights · Flight 17 next</div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+      <div class="flex-1 relative">
+        <i class="fa-solid fa-search absolute left-4 top-3.5 text-white/40"></i>
+        <input id="search" type="text" placeholder="Search flight or notes..."
+               class="w-full bg-white/5 border border-white/10 pl-10 pr-4 py-3 rounded-2xl text-sm focus:outline-none focus:border-white/30 placeholder:text-white/40">
+      </div>
+      <select id="year-filter" class="bg-white/5 border border-white/10 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:border-white/30">
+        <option value="">All years</option>
+        <option value="2023">2023</option><option value="2024">2024</option>
+        <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+      </select>
+      <select id="outcome-filter" class="bg-white/5 border border-white/10 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:border-white/30">
+        <option value="">All outcomes</option>
+        <option value="Success">Success</option>
+        <option value="Partial success">Partial success</option>
+        <option value="Test">Test / In progress</option>
+      </select>
+      <button onclick="resetFilters()" class="px-4 py-3 text-sm border border-white/10 rounded-2xl hover:bg-white/5 transition">Reset</button>
+    </div>
+    <div class="bg-white/5 border border-white/10 rounded-3xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-white/10">
+              <th class="text-left px-6 py-3 font-medium">Date</th>
+              <th class="text-left px-6 py-3 font-medium">Flight</th>
+              <th class="text-left px-6 py-3 font-medium">Type</th>
+              <th class="text-left px-6 py-3 font-medium">Outcome</th>
+              <th class="text-left px-6 py-3 font-medium">Key Achievement / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="missions-tbody" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-3 text-xs text-white/50 flex items-center justify-between px-1">
+      <div>Showing <span id="visible-count"></span> of Starship program flights</div>
+      <div><a href="https://www.spacex.com/vehicles/starship" target="_blank" class="underline hover:text-white" rel="noopener noreferrer">SpaceX Starship</a></div>
+    </div>
+  </div>
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+    Demo page for <a href="https://bennettwells.net/spacexdemo" class="underline">bennettwells.net/spacexdemo</a>
+  </footer>
+  <script src="board.js"></script>
+  <script>
+    function init() {
+      if (window.tailwind) tailwind.config = { theme: { extend: {} } };
+      LaunchBoard.createStars(90);
+      LaunchBoard.load().then(LaunchBoard.renderStarship).catch(console.error);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>

@@ -1,7 +1,18 @@
-/* Shared live-board helpers for spacexdemo. Data: launches.json */
+/* Shared live-board helpers for spacexdemo.
+ * Each page sets its year on <body>:
+ *   data-year="2027"                 board year
+ *   data-src="launches.json"         data file (live year) or launches-2026.json (archive)
+ *   data-final="true"                year is closed: no pace guesses, no next launch
+ *   data-target="141"                number the progress bar compares against
+ *   data-target-label="the 2026 total of 141"
+ */
 (function (global) {
-  const YEAR = 2026;
-  const AMBITIOUS_TARGET = 160;
+  const DS = (document.body && document.body.dataset) || {};
+  const YEAR = parseInt(DS.year || "2027", 10);
+  const FINAL = DS.final === "true";
+  const DATA_SRC = DS.src || "launches.json";
+  const AMBITIOUS_TARGET = parseInt(DS.target || "160", 10);
+  const TARGET_LABEL = DS.targetLabel || ("the ambitious ~" + AMBITIOUS_TARGET + " target");
 
   function escapeHtml(str) {
     // DOM path avoids HTML-entity literals that GitHub MCP XML-decodes on upload.
@@ -88,15 +99,20 @@
   }
 
   function asOfDate(data) {
+    if (FINAL) return new Date(Date.UTC(YEAR, 11, 31, 23, 59, 59));
     const f = flown(data);
     let latest = null;
     f.forEach((l) => {
       const d = parseNet(l.net);
       if (d && (!latest || d > latest)) latest = d;
     });
-    if (latest) return latest;
-    const fetched = parseNet(data.fetched_at);
-    return fetched || new Date();
+    let d = latest || parseNet(data.fetched_at) || new Date();
+    // Keep the date inside the board year, so a new year's board never counts last year's days.
+    const start = new Date(Date.UTC(YEAR, 0, 1));
+    const end = new Date(Date.UTC(YEAR, 11, 31, 23, 59, 59));
+    if (d < start) d = start;
+    if (d > end) d = end;
+    return d;
   }
 
   function setText(id, val) {
@@ -105,8 +121,8 @@
   }
 
   async function load() {
-    const res = await fetch("launches.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("launches.json HTTP " + res.status);
+    const res = await fetch(DATA_SRC, { cache: "no-store" });
+    if (!res.ok) throw new Error(DATA_SRC + " HTTP " + res.status);
     return res.json();
   }
 
@@ -120,10 +136,14 @@
     const asOf = asOfDate(data);
     const rate = f.length ? ((success / f.length) * 100).toFixed(1) : "—";
 
-    setText("as-of-label", "LIVE · AS OF " + formatAsOf(asOf));
+    setText("as-of-label", FINAL
+      ? "FINAL · FULL YEAR " + YEAR
+      : f.length
+        ? "LIVE · AS OF " + formatAsOf(asOf)
+        : "LIVE · WAITING FOR THE FIRST " + YEAR + " LAUNCH");
     setText("main-counter", String(f.length));
     setText("success-count", success + " successful missions");
-    setText("success-rate", "~" + rate + "% success rate");
+    setText("success-rate", f.length ? "~" + rate + "% success rate" : "No launches yet");
     setText("f9-count", String(f9));
     setText("starship-count", String(ss));
     setText("fh-count", String(fh));
@@ -140,12 +160,18 @@
     setText("goal-pct-label", String(pct));
     const vs = pace.projected - AMBITIOUS_TARGET;
     const vsLabel = vs === 0
-      ? "matches the ~160 ambitious target"
+      ? "matches " + TARGET_LABEL
       : vs > 0
-        ? "~" + vs + " above the ambitious ~160 target"
-        : "~" + Math.abs(vs) + " below the ambitious ~160 target";
-    setText("pace-summary",
-      pace.daysIn + " days in → ~" + pace.projected + " year-end at this rate (" + vsLabel + ")");
+        ? "~" + vs + " above " + TARGET_LABEL
+        : "~" + Math.abs(vs) + " below " + TARGET_LABEL;
+    if (FINAL) {
+      setText("pace-projected", String(f.length));
+      setText("pace-summary",
+        "Final: " + f.length + " launches in " + YEAR + " (" + vsLabel.replace(/^~/, "") + ")");
+    } else {
+      setText("pace-summary",
+        pace.daysIn + " days in → ~" + pace.projected + " year-end at this rate (" + vsLabel + ")");
+    }
 
     const sxT = (data.mass && data.mass.spacex_t) || f.reduce((s, l) => s + (l.payload_t || 0), 0);
     const rowT = data.mass && data.mass.row_t;
@@ -180,7 +206,17 @@
 
     const next = up[0];
     const nextEl = document.getElementById("next-launch");
-    if (nextEl && next) {
+    if (nextEl && FINAL) {
+      nextEl.innerHTML =
+        '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">' +
+        '<div><div class="text-[10px] uppercase tracking-wider text-[#f97316]/80 mb-1">Year complete</div>' +
+        '<div class="font-medium text-lg">' + escapeHtml(String(YEAR)) + " is in the books</div>" +
+        '<div class="text-xs text-white/60 mt-1">These numbers are final. Follow this year on the live board.</div></div>' +
+        '<div class="text-right"><a href="index.html" class="px-3 py-1.5 rounded-full bg-[#f97316]/15 text-[#f97316] text-xs hover:bg-[#f97316]/25 transition">' +
+        escapeHtml(String(YEAR + 1)) + " live board →</a></div></div>";
+    } else if (nextEl && !next) {
+      nextEl.innerHTML = '<div class="text-sm text-white/50">No upcoming launch listed in the live feed yet.</div>';
+    } else if (nextEl && next) {
       nextEl.innerHTML =
         '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">' +
         '<div><div class="text-[10px] uppercase tracking-wider text-[#f97316]/80 mb-1">Next launch</div>' +
@@ -202,7 +238,8 @@
           : "";
         const model = escapeHtml(data.brief.model || "grok");
         briefEl.innerHTML =
-          '<div class="text-[10px] uppercase tracking-wider text-[#f97316]/80 mb-2">SpaceXAI brief</div>' +
+          '<div class="text-[10px] uppercase tracking-wider text-[#f97316]/80 mb-2">SpaceXAI brief' +
+          (FINAL ? " (last one of " + escapeHtml(String(YEAR)) + ")" : "") + "</div>" +
           '<p class="text-sm text-white/80 leading-relaxed">' + escapeHtml(data.brief.text) + "</p>" +
           '<div class="text-[11px] text-white/40 mt-3">Generated ' + when +
           " · " + model + " · not an official SpaceX statement</div>";
@@ -254,7 +291,9 @@
   function renderFalcon9(data) {
     const rows = (data.launches || []).filter((l) => l.vehicle === "falcon9");
     const flownN = rows.filter((l) => l.status === "success" || l.status === "failure" || l.status === "partial").length;
-    setText("f9-heading-count", flownN + " missions · YTD live from Launch Library 2");
+    setText("f9-heading-count", FINAL
+      ? flownN + " missions · final " + YEAR + " total from Launch Library 2"
+      : flownN + " missions · YTD live from Launch Library 2");
     setText("f9-big-count", String(flownN));
     setText("visible-count", String(rows.length));
     const tbody = document.getElementById("missions-tbody");
@@ -308,6 +347,12 @@
     { date: "2025-05-27", flight: "Flight 9", type: "Integrated flight test", outcome: "Partial success", notes: "First reused Super Heavy; both stages lost late" },
     { date: "2025-08-26", flight: "Flight 10", type: "Integrated flight test", outcome: "Success", notes: "Starlink simulators deployed; soft ocean splashdowns" },
     { date: "2025-10-13", flight: "Flight 11", type: "Final Block 2", outcome: "Success", notes: "Last flight from Pad 1 before retrofit" },
+    // 2026 rows frozen from the final Launch Library 2 snapshot (launches-2026.json).
+    { date: "2026-05-22", flight: "Flight 12", type: "Test Flight", outcome: "Success", notes: "Pad 2 · SpaceX Starbase, TX, USA" },
+    { date: "2026-07-24", flight: "Flight 13", type: "Test Flight", outcome: "Success", notes: "Pad 2 · SpaceX Starbase, TX, USA" },
+    { date: "2026-09-28", flight: "Starlink Group 31-1 (Starship Flight 14)", type: "Communications", outcome: "Success", notes: "Pad 2 · SpaceX Starbase, TX, USA" },
+    { date: "2026-11-13", flight: "Starlink Group 31-2 (Starship Flight 15)", type: "Communications", outcome: "Success", notes: "Pad 2 · SpaceX Starbase, TX, USA" },
+    { date: "2026-12-21", flight: "Starlink Group 31-3 (Starship Flight 16)", type: "Communications", outcome: "Success", notes: "Pad 2 · SpaceX Starbase, TX, USA" },
   ];
 
   function renderStarship(data) {
@@ -322,10 +367,14 @@
       notes: (l.pad || "") + (l.site ? " · " + l.site : "") + (l.status === "upcoming" ? " · " + l.status_label : ""),
       status: l.status,
     }));
-    const missions = STARSHIP_HISTORY.concat(live);
+    // History covers the years before this page; the page year comes from the live data.
+    const history = STARSHIP_HISTORY.filter((m) => parseInt(m.date.slice(0, 4), 10) < YEAR);
+    const missions = history.concat(live);
     const ytd = live.filter((l) => l.status === "success" || l.status === "partial" || l.status === "failure").length;
     setText("ss-ytd", String(ytd || live.filter((l) => l.outcome === "Success" || l.outcome === "Partial success").length));
-    setText("ss-as-of", "Current as of live Launch Library 2 feed");
+    setText("ss-as-of", FINAL
+      ? "Final " + YEAR + " count from Launch Library 2"
+      : "Current as of live Launch Library 2 feed");
 
     const tbody = document.getElementById("missions-tbody");
     const render = (list) => {
@@ -376,15 +425,21 @@
   function renderFalconHeavy(data) {
     const rows = (data.launches || []).filter((l) => l.vehicle === "falcon-heavy");
     const flownN = rows.filter((l) => l.status !== "upcoming").length;
-    setText("fh-heading", flownN + " launches · YTD live from Launch Library 2");
+    setText("fh-heading", FINAL
+      ? flownN + " launches · final " + YEAR + " total from Launch Library 2"
+      : flownN + " launches · YTD live from Launch Library 2");
     setText("fh-big-count", String(flownN));
     const host = document.getElementById("fh-missions");
     if (!host) return;
     const upcomingHtml = rows.filter((l) => l.status === "upcoming").map((l) =>
-      "<li>" + escapeHtml(l.name) + " — " + escapeHtml(formatWhen(l.net)) + " · " + escapeHtml(l.pad) + "</li>"
+      "<li>" + escapeHtml(l.name) + " · " + escapeHtml(formatWhen(l.net)) + " · " + escapeHtml(l.pad) + "</li>"
     ).join("");
     const planned = document.getElementById("fh-planned-list");
-    if (planned && upcomingHtml) planned.innerHTML = upcomingHtml;
+    if (planned) {
+      planned.innerHTML = upcomingHtml || (FINAL
+        ? "<li>None. " + escapeHtml(String(YEAR)) + " is complete.</li>"
+        : "<li>None listed in the live feed yet.</li>");
+    }
 
     host.innerHTML = rows.filter((l) => l.status !== "upcoming").slice().reverse().map((l) =>
       '<div class="bg-white/5 border border-white/10 rounded-3xl p-8">' +
@@ -420,6 +475,6 @@
   }
 
   global.LaunchBoard = {
-    load, flown, upcoming, renderIndex, renderFalcon9, renderStarship, renderFalconHeavy, createStars, escapeHtml,
+    YEAR, FINAL, load, flown, upcoming, renderIndex, renderFalcon9, renderStarship, renderFalconHeavy, createStars, escapeHtml,
   };
 })(window);

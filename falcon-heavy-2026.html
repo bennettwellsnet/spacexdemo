@@ -11,7 +11,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Falcon Heavy 2026 Launches</title>
+  <title>Falcon Heavy 2026 Launches • Final</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous">
   <style>
@@ -23,50 +23,51 @@
     @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; } }
   </style>
 </head>
-<body class="bg-black text-white space-bg min-h-screen">
+<body class="bg-black text-white space-bg min-h-screen" data-year="2026" data-src="launches-2026.json" data-final="true">
   <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
   <nav class="relative z-50 border-b border-white/10 bg-black/60 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-x-3">
-          <a href="index.html" class="flex items-center gap-x-2">
+          <a href="2026.html" class="flex items-center gap-x-2">
             <i class="fa-solid fa-rocket text-[#f97316] text-2xl"></i>
             <span class="font-semibold text-xl tracking-tight">SpaceX 2026</span>
           </a>
           <span class="text-xs px-2.5 py-1 rounded bg-white/5 text-white/60 border border-white/10">FALCON HEAVY</span>
         </div>
         <div>
-          <a href="index.html" class="text-sm flex items-center gap-x-1.5 px-4 py-2 rounded-xl hover:bg-white/5 transition">
-            <i class="fa-solid fa-arrow-left"></i><span>Back to Counter</span>
+          <a href="2026.html" class="text-sm flex items-center gap-x-1.5 px-4 py-2 rounded-xl hover:bg-white/5 transition">
+            <i class="fa-solid fa-arrow-left"></i><span>Back to 2026 Counter</span>
           </a>
         </div>
       </div>
     </div>
   </nav>
   <div class="relative z-10 max-w-6xl mx-auto px-6 pt-10 pb-6">
+    <div class="mb-6 inline-flex flex-wrap items-center gap-x-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-white/70"><span class="uppercase tracking-wider text-white/50">Final · 2026 archive</span><span>3 Falcon Heavy launches, all successful</span><a href="falcon-heavy-2027.html" class="text-[#f97316] hover:text-white">2027 live list →</a></div>
     <div class="flex items-end justify-between mb-8">
       <div>
         <div class="text-sm text-[#a1a1aa] font-medium tracking-[2px]">FALCON HEAVY</div>
         <h1 class="text-5xl font-semibold tracking-tighter font-display">2026 Launches</h1>
-        <p class="mt-1 text-xl text-white/70" id="fh-heading">Loading live Falcon Heavy list…</p>
+        <p class="mt-1 text-xl text-white/70" id="fh-heading">Loading final 2026 Falcon Heavy list…</p>
       </div>
       <div class="text-right hidden sm:block">
         <div class="text-4xl font-semibold tabular-nums text-[#a1a1aa]" id="fh-big-count">—</div>
-        <div class="text-xs text-white/50">of ~5-10 expected in 2026</div>
+        <div class="text-xs text-white/50">final 2026 count</div>
       </div>
     </div>
     <div id="fh-missions" class="space-y-4 mb-8"></div>
     <div class="mb-8">
-      <h2 class="font-semibold text-lg mb-3 px-1">Other 2026 Falcon Heavy Missions (Planned)</h2>
+      <h2 class="font-semibold text-lg mb-3 px-1">Remaining 2026 Falcon Heavy Missions</h2>
       <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-sm text-white/70">
-        Additional Falcon Heavy flights from the live feed:
+        Falcon Heavy flights still open at year end:
         <ul id="fh-planned-list" class="mt-2 list-disc list-inside space-y-1">
           <li>Loading upcoming Falcon Heavy flights…</li>
         </ul>
       </div>
     </div>
     <div class="text-xs text-white/50 px-1">
-      <a href="index.html" class="underline hover:text-white">← Back to 2026 Counter</a>
+      <a href="2026.html" class="underline hover:text-white">← Back to 2026 Counter</a>
     </div>
   </div>
   <footer class="border-t border-white/10 py-6 text-center text-xs text-white/50">
